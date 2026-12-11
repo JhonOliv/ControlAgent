@@ -99,7 +99,7 @@ public class Tasks {
 		this.statusTask = statusTask;
 	}
 	
-	
+
 	
 
 }

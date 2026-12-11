@@ -2,22 +2,26 @@ package com.agentControl.controlAgent.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import lombok.Getter;
-import lombok.Setter;
 
-@Getter
-@Setter
 @Entity(name = "tab_executionProcess")
 public class ExecutionProcess {
 
-	@Column(nullable = false)
+	@Id
+	@GeneratedValue(strategy = GenerationType.UUID)
+	private String idExecProc;
+	
+	@JoinColumn(nullable = false)
 	@ManyToOne
 	private AgentExecution agent;
-	@Column(nullable = false)
+	@JoinColumn(nullable = false)
 	@ManyToOne
 	private Projects project;
-	@Column(nullable = false)
+	@JoinColumn(nullable = false)
 	@ManyToOne
 	private Tasks task;
 	@Column(length = 255, nullable = false)

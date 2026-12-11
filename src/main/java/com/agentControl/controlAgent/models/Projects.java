@@ -25,10 +25,11 @@ public class Projects {
 	private String name;
 	@Column(length = 255, nullable = false)
 	private String description;
-	@Column(length = 255, nullable = false)
+	@Column(nullable = false)
 	private String repositoryURL;
-	@Column(length = 25, nullable = false)
+	@Column(length = 25, nullable = true)
 	private String branchName;
+	private Status status;
 	@OneToMany(mappedBy = "project")
 	private List<Tasks> task;
 	@Column(nullable = false)
@@ -89,11 +90,19 @@ public class Projects {
 	}
 
 	public List<Tasks> getTask() {
-		return task;
+	    return this.task;
 	}
 
-	public void setTask(Tasks task) {
-		this.task.add(task);
+	public void setTask(List<Tasks> task) {
+		this.task = task;
+	}
+
+	public Status getStatus() {
+		return status;
+	}
+
+	public void setStatus(Status status) {
+		this.status = status;
 	}
 	
 		

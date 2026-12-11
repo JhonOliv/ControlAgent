@@ -35,3 +35,4 @@ build/
 ### Spring Boot - Configurações locais ###
 application.properties
 application-*.properties
+.env.env
