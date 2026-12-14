@@ -1,109 +1,100 @@
 package com.agentControl.controlAgent.models;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.persistence.Table;
 
-@Getter
-@Setter
-@Entity(name = "tab_project")
+
+@Entity
+@Table(name = "tab_project")
 public class Projects {
-	
-	@Id
-	@GeneratedValue(strategy = GenerationType.UUID)
-	private String id;
-	@Column(length = 150, nullable = false)
-	private String name;
-	@Column(length = 255, nullable = false)
-	private String description;
-	@Column(nullable = false)
-	private String repositoryURL;
-	@Column(length = 25, nullable = true)
-	private String branchName;
-	private Status status;
-	@OneToMany(mappedBy = "project")
-	private List<Tasks> task;
-	@Column(nullable = false)
-	private LocalDateTime createAt;
-	@Column(nullable = false)
-	private LocalDateTime updateAt;
-	
 
-	@PrePersist
-	public void onCreated() {
-		this.createAt = LocalDateTime.now();
-		this.updateAt = LocalDateTime.now();
-	}
-	
-	@PreUpdate
-	public void onUpdate() {
-		this.updateAt = LocalDateTime.now();
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
 
-	public String getId() {
-		return id;
-	}
+    @Column(nullable = false, length = 150)
+    private String name;
 
-	public void setId(String id) {
-		this.id = id;
-	}
+    @Column(nullable = false, length = 255)
+    private String description;
 
-	public String getName() {
-		return name;
-	}
+    @Column(nullable = false)
+    private String repositoryURL;
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    @Column(length = 100, unique = true)
+    private String slug;
 
-	public String getDescription() {
-		return description;
-	}
+    @Column(length = 25)
+    private String branchName;
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+    @Enumerated(EnumType.STRING)
+    private Status status;
 
-	public String getRepositoryURL() {
-		return repositoryURL;
-	}
+    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Tasks> task = new ArrayList<>();
 
-	public void setRepositoryURL(String repositoryURL) {
-		this.repositoryURL = repositoryURL;
-	}
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createAt;
 
-	public String getBranchName() {
-		return branchName;
-	}
+    @Column(nullable = false)
+    private LocalDateTime updateAt;
 
-	public void setBranchName(String branchName) {
-		this.branchName = branchName;
-	}
+    @PrePersist
+    public void onCreated() {
+        LocalDateTime now = LocalDateTime.now();
+        this.createAt = now;
+        this.updateAt = now;
+    }
 
-	public List<Tasks> getTask() {
-	    return this.task;
-	}
+    @PreUpdate
+    public void onUpdate() {
+        this.updateAt = LocalDateTime.now();
+    }
 
-	public void setTask(List<Tasks> task) {
-		this.task = task;
-	}
+    public void addTask(Tasks task) {
+        task.setProject(this);
+        this.task.add(task);
+    }
 
-	public Status getStatus() {
-		return status;
-	}
+    public void removeTask(Tasks task) {
+        this.task.remove(task);
+        task.setProject(null);
+    }
 
-	public void setStatus(Status status) {
-		this.status = status;
-	}
-	
-		
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public String getRepositoryURL() { return repositoryURL; }
+    public void setRepositoryURL(String repositoryURL) { this.repositoryURL = repositoryURL; }
+    public String getSlug() { return slug; }
+    public void setSlug(String slug) { this.slug = slug; }
+    public String getBranchName() { return branchName; }
+    public void setBranchName(String branchName) { this.branchName = branchName; }
+    public Status getStatus() { return status; }
+    public void setStatus(Status status) { this.status = status; }
+    public List<Tasks> getTask() { return task; }
+    public void setTask(List<Tasks> task) {
+        this.task = task == null ? new ArrayList<>() : task;
+        this.task.forEach(t -> t.setProject(this));
+    }
+    public LocalDateTime getCreateAt() { return createAt; }
+    public LocalDateTime getUpdateAt() { return updateAt; }
 }
+
