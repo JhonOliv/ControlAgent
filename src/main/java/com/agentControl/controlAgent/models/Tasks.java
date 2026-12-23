@@ -32,7 +32,7 @@ public class Tasks {
     @Column(nullable = false, length = 150)
     private String title;
 
-    @Column(nullable = false, length = 255)
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @ManyToOne(fetch = FetchType.LAZY)

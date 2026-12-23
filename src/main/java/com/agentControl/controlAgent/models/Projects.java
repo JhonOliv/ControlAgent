@@ -29,7 +29,7 @@ public class Projects {
     @Column(nullable = false, length = 150)
     private String name;
 
-    @Column(nullable = false, length = 255)
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false)
